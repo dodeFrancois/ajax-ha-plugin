@@ -1,0 +1,10 @@
+syntax = "proto3";
+
+package systems.ajax.api.ecosystem.v3.mobilegwsvc.service.find_hub_features;
+
+option java_multiple_files = true;
+option swift_prefix = "";
+
+message FindHubFeaturesRequest {
+  string hub_hex_id = 1;
+}

@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+package systems.ajax.api.ecosystem.v2.communicationsvc.mobile.commonmodels.notification.company.additional.data;
+
+option java_package = "systems.ajax.api.ecosystem.v2.communicationsvc.mobile.commonmodels.notification.additional.data";
+option java_multiple_files = true;
+option swift_prefix = "Company";
+
+message InitiatorInfo {
+  string id = 1;
+  string name = 2;
+  optional string mail = 3;
+}

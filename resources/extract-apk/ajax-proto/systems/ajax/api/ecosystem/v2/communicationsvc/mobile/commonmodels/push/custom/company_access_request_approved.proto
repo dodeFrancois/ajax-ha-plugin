@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+package systems.ajax.api.ecosystem.v2.communicationsvc.mobile.commonmodels.push.custom;
+
+option java_package = "systems.ajax.api.ecosystem.v2.communicationsvc.mobile.commonmodels.push.custom";
+option java_multiple_files = true;
+
+message CompanyAccessRequestApproved {
+    string hubId = 1;
+    string companyName = 2;
+    string companyEmail = 3;
+    string initiatorId = 4;
+    string initiatorName = 5;
+    optional int32 accessTimeHours = 6;
+}

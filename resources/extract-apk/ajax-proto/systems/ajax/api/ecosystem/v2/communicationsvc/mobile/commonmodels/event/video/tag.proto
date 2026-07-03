@@ -1,0 +1,59 @@
+syntax = "proto3";
+
+package systems.ajax.api.ecosystem.v2.communicationsvc.mobile.commonmodels.event.video;
+
+option java_package = "systems.ajax.api.ecosystem.v2.communicationsvc.mobile.commonmodels.event.video";
+option java_generic_services = true;
+option java_multiple_files = true;
+option swift_prefix = "Video";
+
+message ServerConnectionLoss {}
+message TamperOpened {}
+message VideoScenarioTriggered {}
+message ChannelDisconnected {}
+message StorageErrorDetected {}
+message StorageWriteErrorDetected {}
+message VideoExportPrepared {}
+message VideoExportFailed {}
+message FWUpdateStarted {}
+message FWUpdateFinished {}
+message FWUpdateFailed {}
+message StoragePoweredOffOverheated {}
+message ChannelAdded {}
+message ExternalPowerLoss {};
+message RingButtonPressed {};
+message PowerLow {};
+message BatteryDisconnected {};
+
+message VideoEventTag {
+  reserved 30, 31, 32;
+
+  oneof event_tag_case {
+    ServerConnectionLoss server_connection_loss = 1;
+    TamperOpened tamper_opened = 2;
+    VideoScenarioTriggered video_scenario_triggered = 3;
+
+    // storage events
+    StorageErrorDetected storage_error_detected = 5;
+    StorageWriteErrorDetected storage_write_error_detected = 6;
+    StoragePoweredOffOverheated storage_powered_off_overheated = 7;
+
+    // archive export
+    VideoExportPrepared video_export_prepared = 20;
+    VideoExportFailed video_export_failed = 21;
+
+    // firmware update
+    FWUpdateStarted fw_update_started = 33;
+    FWUpdateFinished fw_update_finished = 34;
+    FWUpdateFailed fw_update_failed = 35;
+
+    //channel events
+    ChannelDisconnected channel_disconnected = 4;
+    ChannelAdded channel_added = 40;
+
+    ExternalPowerLoss external_power_loss = 50;
+    RingButtonPressed ring_button_pressed = 51;
+    PowerLow power_low = 52;
+    BatteryDisconnected battery_disconnected = 53;
+  }
+}

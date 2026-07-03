@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package systems.ajax.api.ecosystem.v2.communicationsvc.mobile.commonmodels.notification.video;
+
+option java_package = "systems.ajax.api.ecosystem.v2.communicationsvc.mobile.commonmodels.notification.video";
+option java_multiple_files = true;
+option java_generic_services = true;
+option swift_prefix = "";
+
+enum VideoEdgeType {
+  VIDEO_EDGE_TYPE_UNSPECIFIED = 0;
+  VIDEO_EDGE_TYPE_NVR = 1;
+  VIDEO_EDGE_TYPE_TURRET = 2;
+  VIDEO_EDGE_TYPE_BULLET = 3;
+  VIDEO_EDGE_TYPE_MINIDOME = 4;
+  VIDEO_EDGE_TYPE_DOORBELL = 5;
+}

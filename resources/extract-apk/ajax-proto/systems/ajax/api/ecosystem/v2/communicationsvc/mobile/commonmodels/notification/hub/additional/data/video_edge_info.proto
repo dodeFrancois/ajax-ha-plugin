@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+package systems.ajax.api.ecosystem.v2.communicationsvc.mobile.commonmodels.notification.hub.additional.data;
+
+option java_package = "systems.ajax.api.ecosystem.v2.communicationsvc.mobile.commonmodels.notification.hub.additional.data";
+option java_multiple_files = true;
+option java_generic_services = true;
+option swift_prefix = "";
+
+message VideoEdgeInfo {
+  option deprecated = true;
+
+  Color color = 1;
+
+  Type type = 2;
+
+  enum Color {
+    COLOR_UNKNOWN = 0;
+    WHITE = 1;
+    BLACK = 2;
+    GREY = 3;
+    GRAPHITE = 4;
+  }
+
+  enum Type {
+    TYPE_UNKNOWN = 0;
+    NVR = 1;
+    TURRET = 2;
+    BULLET = 3;
+    MINIDOME = 4;
+    DOORBELL = 5;
+  }
+}

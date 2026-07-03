@@ -1,0 +1,66 @@
+syntax = "proto3";
+
+package systems.ajax.api.ecosystem.v3.mobilegwsvc.service.stream_cloud_archive_video_fragments_data;
+
+import "v3/mobilegwsvc/commonmodels/response/response.proto";
+import "v3/mobilegwsvc/commonmodels/video/videoedge/cloudarchive/fragment_status.proto";
+import "systems/ajax/logging/proto/formatting_options.proto";
+
+option java_package = "systems.ajax.api.ecosystem.v3.mobilegwsvc.service.stream_cloud_archive_video_fragments_data";
+option java_multiple_files = true;
+option swift_prefix = "";
+
+message StreamCloudArchiveVideoFragmentsDataResponse {
+
+  oneof response {
+    Success success = 1;
+    Failure failure = 2;
+  }
+
+  message Success {
+    oneof data_case {
+      FragmentData fragment_data = 1;
+      FragmentPartData fragment_part_data = 2;
+    }
+  }
+
+  message FragmentData {
+    // [optional]
+    string tag = 1;
+
+    // [required]
+    uint64 fragment_id = 2;
+
+    // [required]
+    commonmodels.cloudarchive.FragmentStatus status = 3;
+
+    // MP4 fragment, data is absent when status != FRAGMENT_STATUS_OK
+    optional bytes data = 4 [(disable_logging) = true];
+  }
+
+  message FragmentPartData {
+    // [optional]
+    string tag = 1;
+
+    // [required]
+    uint64 fragment_id = 2;
+
+    // [required] - offset in microseconds
+    int32 offset = 3;
+
+    // [required]
+    commonmodels.cloudarchive.FragmentStatus status = 4;
+
+    // MP4 fragment part, data is absent when status != FRAGMENT_STATUS_OK
+    optional bytes data = 5 [(disable_logging) = true];
+  }
+
+  message Failure {
+    oneof error {
+      commonmodels.Error bad_request = 1;
+      commonmodels.Error permission_denied = 2;
+      commonmodels.Error space_not_found = 3;
+      commonmodels.Error channel_not_found = 4;
+    }
+  }
+}

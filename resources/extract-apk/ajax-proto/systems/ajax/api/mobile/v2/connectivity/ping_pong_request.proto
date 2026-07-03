@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package systems.ajax.api.mobile.v2.connectivity;
+
+import "google/protobuf/timestamp.proto";
+import "v1/common/traffic-logging.proto";
+
+option java_multiple_files = true;
+option swift_prefix = "";
+
+message PingPongRequest {
+    option (systems.ajax.mobilegw.grpc.v1.common.logging_mode).ignore = true;
+    google.protobuf.Timestamp timestamp = 1;
+}
+
+message PingPongResponse {
+    option (systems.ajax.mobilegw.grpc.v1.common.logging_mode).ignore = true;
+    google.protobuf.Timestamp ping_timestamp = 1;
+    google.protobuf.Timestamp server_timestamp = 2;
+}

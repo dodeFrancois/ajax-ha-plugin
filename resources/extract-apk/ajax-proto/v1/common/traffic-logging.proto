@@ -1,0 +1,25 @@
+syntax = "proto3";
+
+package systems.ajax.mobilegw.grpc.v1.common;
+
+option swift_prefix = "";
+option java_package = "systems.ajax.mobilegw.grpc.v1.common";
+option java_multiple_files = true;
+
+import "google/protobuf/descriptor.proto";
+
+message ObfuscationMode {
+  bool obfuscate = 1;
+}
+
+extend google.protobuf.FieldOptions {
+  ObfuscationMode obfuscation_mode = 1001;
+}
+
+message LoggingMode {
+  bool ignore = 1;
+}
+
+extend google.protobuf.MessageOptions {
+  LoggingMode logging_mode = 1001;
+}

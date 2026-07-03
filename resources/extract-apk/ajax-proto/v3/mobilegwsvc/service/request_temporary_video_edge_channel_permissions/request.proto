@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+package systems.ajax.api.ecosystem.v3.mobilegwsvc.service.request_temporary_video_edge_channel_permissions;
+
+import "systems/ajax/api/mobile/v2/common/space/space_locator.proto";
+import "systems/ajax/api/mobile/v2/common/video/privacy/channel_permission.proto";
+import "v3/mobilegwsvc/commonmodels/video/videoedge/channel/channel_reference.proto";
+option java_package = "systems.ajax.api.ecosystem.v3.mobilegwsvc.service.request_temporary_video_edge_channel_permissions";
+option java_multiple_files = true;
+option swift_prefix = "";
+
+message RequestTemporaryVideoEdgeChannelPermissionsRequest {
+  mobile.v2.common.space.SpaceLocator space_locator = 1;
+
+  repeated commonmodels.video.videoedge.channel.ChannelReference channel_references = 2;
+
+  repeated mobile.v2.common.video.privacy.ChannelPermission channel_permissions = 3;
+
+  TemporaryChannelPermissionsDuration duration = 4;
+
+  enum TemporaryChannelPermissionsDuration {
+    TEMPORARY_CHANNEL_PERMISSIONS_DURATION_UNSPECIFIED = 0;
+    TEMPORARY_CHANNEL_PERMISSIONS_DURATION_1_HOUR = 1;
+    TEMPORARY_CHANNEL_PERMISSIONS_DURATION_2_HOURS = 2;
+    TEMPORARY_CHANNEL_PERMISSIONS_DURATION_4_HOURS = 3;
+    TEMPORARY_CHANNEL_PERMISSIONS_DURATION_8_HOURS = 4;
+  }
+}

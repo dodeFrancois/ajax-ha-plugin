@@ -1,0 +1,53 @@
+syntax = "proto3";
+
+package systems.ajax.api.mobile.v2.common.space;
+
+import "systems/ajax/api/mobile/v2/common/space/device/standalone_device.proto";
+import "systems/ajax/api/mobile/v2/common/space/member/space_member.proto";
+import "systems/ajax/api/mobile/v2/common/space/room/room.proto";
+import "systems/ajax/api/mobile/v2/common/space/security/space_security.proto";
+import "systems/ajax/api/mobile/v2/common/space/space_profile.proto";
+import "systems/ajax/api/mobile/v2/common/space/company/space_installation_company.proto";
+import "systems/ajax/api/mobile/v2/common/space/company/space_monitoring_company.proto";
+import "systems/ajax/api/mobile/v2/common/space/company/privacy_override.proto";
+import "systems/ajax/api/mobile/v2/common/space/current_member.proto";
+import "systems/ajax/api/mobile/v2/common/space/member/pending_member.proto";
+import "systems/ajax/api/mobile/v2/common/time/time_zone.proto";
+import "systems/ajax/api/mobile/v2/common/video/video_wall.proto";
+import "systems/ajax/api/mobile/v2/common/space/space_address.proto";
+
+option java_multiple_files = true;
+option swift_prefix = "";
+
+message Space {
+  string id = 1;
+
+  repeated member.SpaceMember members = 2;
+
+  security.SpaceSecurity security = 3;
+
+  repeated device.StandaloneDevice devices = 4;
+
+  SpaceProfile profile = 5;
+
+  repeated common.space.room.Room rooms = 6;
+
+  repeated company.SpaceInstallationCompany installation_companies = 20;
+
+  repeated company.SpaceMonitoringCompany monitoring_companies = 21;
+
+  repeated company.PrivacyOverride privacy_overrides = 22;
+
+  repeated member.PendingMember pending_members = 31;
+
+  CurrentMember current_member = 43;
+
+  common.time.TimeZone time_zone = 50;
+
+  common.video.VideoWall video_wall = 51 [deprecated = true];
+
+  // temporary solution, will be removed in https://ajaxsystems.atlassian.net/browse/VID-10127
+  bool hide_video_privacy_configuration = 52;
+
+  SpaceAddress address = 61;
+};

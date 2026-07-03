@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+package systems.ajax.api.ecosystem.v3.mobilegwsvc.service.find_hub_features;
+
+import "v3/mobilegwsvc/service/find_hub_features/request.proto";
+import "v3/mobilegwsvc/service/find_hub_features/response.proto";
+
+option java_multiple_files = true;
+option swift_prefix = "";
+
+service FindHubFeaturesService {
+  rpc execute (FindHubFeaturesRequest) returns (FindHubFeaturesResponse);
+};

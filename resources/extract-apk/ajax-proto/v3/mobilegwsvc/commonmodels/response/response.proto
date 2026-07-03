@@ -1,0 +1,45 @@
+syntax = "proto3";
+
+package systems.ajax.api.ecosystem.v3.mobilegwsvc.commonmodels;
+
+option java_package = "systems.ajax.api.ecosystem.v3.mobilegwsvc.commonmodels";
+option java_multiple_files = true;
+option swift_prefix = "";
+
+message Error {}
+
+message Success {}
+
+message HubBusyError {
+  ErrorCause error_cause = 1;
+}
+
+message HubWrongStateError {
+  ErrorCause error_cause = 1;
+}
+
+message ErrorCause {
+  oneof cause {
+    Error hub_scan = 1;
+    Error hub_pwr_test = 2;
+    Error dev_busy = 3;
+    Error dfu_in_progress = 4;
+    Error radiotest = 5;
+    Error dev_zone_test = 6;
+    Error card_process = 7;
+    Error armed = 8;
+    Error exit_timer = 9;
+    Error route = 10;
+    Error dev_offline = 11;
+    Error ext_power = 12;
+    Error dev_always_active = 13;
+    Error not_supported = 14;
+    Error buses_problem = 15;
+    Error iwh_objects_limit_error = 16;
+    Error iwh_test_in_progress = 17;
+    Error ring_problem = 18;
+    Error ring_unregistered = 19;
+    Error ring_disconnected = 20;
+    Error active_call = 21;
+  }
+}

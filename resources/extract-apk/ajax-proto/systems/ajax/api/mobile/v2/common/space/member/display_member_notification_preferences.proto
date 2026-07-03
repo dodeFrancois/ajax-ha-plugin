@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+package systems.ajax.api.mobile.v2.common.space.member;
+
+option java_multiple_files = true;
+option swift_prefix = "";
+
+message DisplayMemberNotificationPreferences {
+  DisplayMemberPushPreferences member_push_preferences = 1;
+  // we may add sms, call preferences here later if we decide that its a good idea
+}
+
+message DisplayMemberPushPreferences {
+  repeated DisplayMemberPushPreference push_preferences = 1;
+}
+
+enum DisplayMemberPushPreference {
+  DISPLAY_SPACE_MEMBER_PUSH_PREFERENCE_UNSPECIFIED = 0;
+  DISPLAY_SPACE_MEMBER_PUSH_PREFERENCE_ALARM = 1;
+  DISPLAY_SPACE_MEMBER_PUSH_PREFERENCE_MALFUNCTION = 2;
+  DISPLAY_SPACE_MEMBER_PUSH_PREFERENCE_SECURITY = 3;
+  DISPLAY_SPACE_MEMBER_PUSH_PREFERENCE_SYSTEM_EVENT = 4;
+  DISPLAY_SPACE_MEMBER_PUSH_PREFERENCE_NON_SECURITY_ALERT = 5;
+  DISPLAY_SPACE_MEMBER_PUSH_PREFERENCE_AUTOMATION = 6;
+  DISPLAY_SPACE_MEMBER_PUSH_PREFERENCE_SMART_LOCK = 7;
+  DISPLAY_SPACE_MEMBER_PUSH_PREFERENCE_VIDEO_MOTION = 8;
+  DISPLAY_SPACE_MEMBER_PUSH_PREFERENCE_VIDEO_HUMAN = 9;
+  DISPLAY_SPACE_MEMBER_PUSH_PREFERENCE_VIDEO_PET = 10;
+  DISPLAY_SPACE_MEMBER_PUSH_PREFERENCE_VIDEO_VEHICLE = 11;
+  DISPLAY_SPACE_MEMBER_PUSH_PREFERENCE_VIDEO_SCENARIO_EXECUTED = 12;
+  DISPLAY_SPACE_MEMBER_PUSH_PREFERENCE_VIDEO_RING_BUTTON_PRESSED = 13;
+}

@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package systems.ajax.api.ecosystem.v2.communicationsvc.mobile.commonmodels.notification.space;
+
+option java_package = "systems.ajax.api.ecosystem.v2.communicationsvc.mobile.commonmodels.notification.space";
+option java_multiple_files = true;
+option swift_prefix = "";
+
+import "systems/ajax/api/ecosystem/v2/communicationsvc/mobile/commonmodels/notification/space/source_type.proto";
+
+message SpaceNotificationSource {
+  SpaceNotificationSourceType type = 1;
+  string id = 2;
+  string name = 3;
+
+  optional string room_id = 4;
+  optional string room_name = 5;
+}
